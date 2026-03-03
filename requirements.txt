@@ -1,0 +1,10 @@
+sentence-transformers
+transformers
+torch
+numpy
+scipy
+scikit-learn
+matplotlib
+seaborn
+datasets
+python-dotenv

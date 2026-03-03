@@ -1,0 +1,81 @@
+{
+  "models": [
+    {
+      "name": "EmbeddingGemma-300M",
+      "model_id": "google/embeddinggemma-300m",
+      "short_name": "EmbGemma",
+      "prefix_strategy": "prompt_name",
+      "embedding_dim": 768,
+      "normalize": false,
+      "prompt_names": {
+        "retrieval_query": "Retrieval-query",
+        "retrieval_document": "Retrieval-document",
+        "classification": "Classification",
+        "sts": "STS",
+        "clustering": "Clustering"
+      }
+    },
+    {
+      "name": "multilingual-e5-large",
+      "model_id": "intfloat/multilingual-e5-large",
+      "short_name": "E5-large",
+      "prefix_strategy": "text_prepend",
+      "embedding_dim": 1024,
+      "normalize": true,
+      "prefixes": {
+        "query": "query: ",
+        "passage": "passage: ",
+        "symmetric": "query: "
+      }
+    }
+  ],
+  "datasets": {
+    "retrieval": {
+      "name": "mteb/SciFact-PL",
+      "split": "test"
+    },
+    "sts": {
+      "name": "PL-MTEB/sickr-pl-sts",
+      "split": "test"
+    },
+    "classification": {
+      "name": "PL-MTEB/allegro-reviews",
+      "train_split": "train",
+      "test_split": "test"
+    },
+    "clustering": {
+      "name": "PL-MTEB/8tags-clustering",
+      "split": "test",
+      "n_clusters": 8
+    }
+  },
+  "experiment": {
+    "batch_size": 64,
+    "retrieval_top_k": 10
+  },
+  "asymmetry_levels": {
+    "Retrieval": "HIGH",
+    "Classification": "MEDIUM",
+    "STS": "LOW",
+    "Clustering": "LOW"
+  },
+  "chart": {
+    "colors": {
+      "bg": "#0f1117",
+      "panel_bg": "#181b25",
+      "text": "#e8eaed",
+      "text_secondary": "#9aa0a6",
+      "grid": "#2a2d3a",
+      "green": "#34d399",
+      "red": "#f87171",
+      "orange": "#fb923c",
+      "yellow": "#fbbf24",
+      "blue": "#60a5fa"
+    },
+    "figure": {
+      "width": 1080,
+      "height": 1350,
+      "dpi": 150
+    }
+  }
+}
